@@ -30,7 +30,6 @@ class EventCard extends StatelessWidget {
     return _buildVerticalListTile(context);
   }
 
-  // StubHub's horizontal card layout with images (used for trending carousels)
   Widget _buildHorizontalCard(BuildContext context) {
     final formattedDate = DateFormat('EEE, MMM d • h:mm a').format(event.dateTime);
     
@@ -45,24 +44,58 @@ class EventCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Event banner image placeholder with gradient overlay
+              // Event banner image with gradient overlay
               Stack(
                 children: [
-                  Container(
+                  SizedBox(
                     height: 120,
                     width: double.infinity,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [Colors.blueGrey[800]!, Colors.blueGrey[900]!],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                    child: Image.network(
+                      event.imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [Colors.blueGrey[800]!, Colors.blueGrey[900]!],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                        ),
+                        child: Center(
+                          child: Icon(
+                            _getCategoryIcon(event.category),
+                            color: Colors.white.withOpacity(0.3),
+                            size: 48,
+                          ),
+                        ),
                       ),
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress == null) return child;
+                        return Container(
+                          color: Colors.grey[200],
+                          child: const Center(
+                            child: SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                          ),
+                        );
+                      },
                     ),
-                    child: Center(
-                      child: Icon(
-                        _getCategoryIcon(event.category),
-                        color: Colors.white.withOpacity(0.3),
-                        size: 48,
+                  ),
+                  // Dark overlay to read text/category chip properly
+                  Positioned.fill(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            Colors.black.withOpacity(0.4),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -77,14 +110,14 @@ class EventCard extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.6),
+                        color: Theme.of(context).colorScheme.primary,
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        event.category,
+                        event.category.toUpperCase(),
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 10,
+                          fontSize: 9,
                           fontWeight: FontWeight.bold,
                         ),
                       ),

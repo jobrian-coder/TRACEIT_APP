@@ -22,7 +22,7 @@ public class DataInitializer implements CommandLineRunner {
                 "Nairobi Tech Meetup",
                 LocalDateTime.now().plusDays(2).withNano(0),
                 "iHub Nairobi",
-                "https://via.placeholder.com/400x200?text=Tech+Meetup",
+                "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=60",
                 15.0,
                 "Technology",
                 "Join us for an evening of networking and tech talks."
@@ -31,7 +31,7 @@ public class DataInitializer implements CommandLineRunner {
                 "Open Air Music Festival",
                 LocalDateTime.now().plusDays(10).withNano(0),
                 "Uhuru Gardens",
-                "https://via.placeholder.com/400x200?text=Music+Festival",
+                "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800&auto=format&fit=crop&q=60",
                 50.0,
                 "Music",
                 "A full day of live music performances outdoors."
@@ -40,7 +40,7 @@ public class DataInitializer implements CommandLineRunner {
                 "Premier League Watch Party",
                 LocalDateTime.now().plusDays(4).withNano(0),
                 "K1 Klubhouse",
-                "https://via.placeholder.com/400x200?text=Watch+Party",
+                "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800&auto=format&fit=crop&q=60",
                 10.0,
                 "Sports",
                 "Watch the biggest matches of the weekend with fellow fans."
@@ -49,7 +49,7 @@ public class DataInitializer implements CommandLineRunner {
                 "Stand-Up Comedy Night",
                 LocalDateTime.now().plusDays(7).withNano(0),
                 "Kenya National Theatre",
-                "https://via.placeholder.com/400x200?text=Comedy+Night",
+                "https://images.unsplash.com/photo-1585699324551-f6c309eed262?w=800&auto=format&fit=crop&q=60",
                 25.0,
                 "Arts",
                 "Laugh out loud with the best local comedians."

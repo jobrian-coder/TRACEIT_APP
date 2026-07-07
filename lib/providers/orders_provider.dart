@@ -1,11 +1,22 @@
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../models/ticket_order.dart';
 
 class OrdersProvider extends ChangeNotifier {
   final List<TicketOrder> _orders = [];
-  static const _ordersUrl = 'http://10.0.2.2:8080/api/orders';
+  
+  // Use 10.0.2.2 for Android emulators, localhost for other platforms
+  static String get _ordersUrl {
+    if (kIsWeb) {
+      return 'http://localhost:8080/api/orders';
+    } else if (Platform.isAndroid) {
+      return 'http://10.0.2.2:8080/api/orders';
+    } else {
+      return 'http://localhost:8080/api/orders';
+    }
+  }
 
   List<TicketOrder> get orders => List.unmodifiable(_orders);
 

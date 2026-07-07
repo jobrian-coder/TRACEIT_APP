@@ -11,6 +11,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.example.eventapi.exception.ResourceNotFoundException;
 
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.http.HttpStatus;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/events")
 public class EventController {
@@ -35,5 +41,17 @@ public class EventController {
             throw new ResourceNotFoundException("Event not found with ID: " + id);
         }
         return ResponseEntity.ok(event);
+    }
+
+    @PostMapping
+    public ResponseEntity<?> createEvent(
+            @RequestBody Event event,
+            @RequestHeader(value = "X-User-Role", required = false) String userRole) {
+        if (userRole == null || !userRole.equalsIgnoreCase("Admin")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(Map.of("error", "Access denied. Admin role required."));
+        }
+        Event created = eventService.createEvent(event);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 }

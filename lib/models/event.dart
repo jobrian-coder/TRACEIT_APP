@@ -31,4 +31,16 @@ class Event {
       description: json['description'] as String? ?? '',
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'title': title,
+      'dateTime': dateTime.toIso8601String(),
+      'location': location,
+      'imageUrl': imageUrl,
+      'price': price,
+      'category': category,
+      'description': description,
+    };
+  }
 }

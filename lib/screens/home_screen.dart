@@ -16,6 +16,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late Future<List<Event>> _eventsFuture;
   final EventService _eventService = EventService();
+  String? _selectedCategory;
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
@@ -23,10 +25,23 @@ class _HomeScreenState extends State<HomeScreen> {
     _eventsFuture = _eventService.fetchEvents();
   }
 
-  Future<void> _refreshEvents() async {
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _loadEvents() {
     setState(() {
-      _eventsFuture = _eventService.fetchEvents();
+      _eventsFuture = _eventService.fetchEvents(
+        search: _searchController.text,
+        category: _selectedCategory,
+      );
     });
+  }
+
+  Future<void> _refreshEvents() async {
+    _loadEvents();
   }
 
   @override
@@ -82,9 +97,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                       ),
                       const SizedBox(height: 16),
-                      // Dummy Search Bar
+                      // Functional Search Bar
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(28),
@@ -96,15 +111,26 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ],
                         ),
-                        child: Row(
-                          children: [
-                            Icon(Icons.search, color: Theme.of(context).colorScheme.primary),
-                            const SizedBox(width: 12),
-                            Text(
-                              'Search by artist, team, or venue...',
-                              style: TextStyle(color: Colors.grey[500], fontSize: 14),
-                            ),
-                          ],
+                        child: TextField(
+                          controller: _searchController,
+                          onChanged: (val) {
+                            _loadEvents();
+                          },
+                          decoration: InputDecoration(
+                            hintText: 'Search by artist, team, or venue...',
+                            hintStyle: TextStyle(color: Colors.grey[500], fontSize: 14),
+                            border: InputBorder.none,
+                            icon: Icon(Icons.search, color: Theme.of(context).colorScheme.primary),
+                            suffixIcon: _searchController.text.isNotEmpty
+                                ? IconButton(
+                                    icon: const Icon(Icons.clear, size: 18),
+                                    onPressed: () {
+                                      _searchController.clear();
+                                      _loadEvents();
+                                    },
+                                  )
+                                : null,
+                          ),
                         ),
                       ),
                     ],
@@ -117,16 +143,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 20),
                   child: SizedBox(
-                    height: 90,
+                    height: 110,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       children: [
-                        _buildCategoryIcon(context, 'Concerts', Icons.music_note, Colors.pink),
-                        _buildCategoryIcon(context, 'Sports', Icons.sports_football, Colors.teal),
-                        _buildCategoryIcon(context, 'Theater', Icons.palette, Colors.orange),
-                        _buildCategoryIcon(context, 'Comedy', Icons.sentiment_very_satisfied, Colors.indigo),
-                        _buildCategoryIcon(context, 'Festivals', Icons.local_activity, Colors.red),
+                        _buildCategoryIcon(context, 'Concerts', 'Music', Icons.music_note, Colors.pink),
+                        _buildCategoryIcon(context, 'Sports', 'Sports', Icons.sports_football, Colors.teal),
+                        _buildCategoryIcon(context, 'Theater', 'Arts', Icons.palette, Colors.orange),
+                        _buildCategoryIcon(context, 'Comedy', 'Arts', Icons.sentiment_very_satisfied, Colors.indigo),
+                        _buildCategoryIcon(context, 'Festivals', 'General', Icons.local_activity, Colors.red),
                       ],
                     ),
                   ),
@@ -291,30 +317,55 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildCategoryIcon(BuildContext context, String label, IconData icon, Color color) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 20.0),
-      child: Column(
-        children: [
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
-              shape: BoxShape.circle,
+  Widget _buildCategoryIcon(BuildContext context, String label, String backendCategory, IconData icon, Color color) {
+    final isSelected = _selectedCategory == backendCategory;
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          if (_selectedCategory == backendCategory) {
+            _selectedCategory = null;
+          } else {
+            _selectedCategory = backendCategory;
+          }
+          _loadEvents();
+        });
+      },
+      child: Padding(
+        padding: const EdgeInsets.only(right: 20.0),
+        child: Column(
+          children: [
+            Container(
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(
+                color: isSelected ? color : color.withOpacity(0.1),
+                shape: BoxShape.circle,
+                border: isSelected ? Border.all(color: color, width: 3) : null,
+                boxShadow: isSelected ? [
+                  BoxShadow(
+                    color: color.withOpacity(0.4),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  )
+                ] : null,
+              ),
+              child: Icon(
+                icon,
+                color: isSelected ? Colors.white : color,
+                size: 26,
+              ),
             ),
-            child: Icon(icon, color: color, size: 26),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
+            const SizedBox(height: 8),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: isSelected ? color : Colors.black87,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

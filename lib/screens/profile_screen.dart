@@ -3,7 +3,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/favorites_provider.dart';
+import '../providers/user_provider.dart';
 import 'favorites_screen.dart';
+import 'admin_panel_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -32,21 +34,29 @@ class ProfileScreen extends StatelessWidget {
                     child: Icon(Icons.person, size: 50, color: Colors.white),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'TraceIt User',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Consumer<UserProvider>(
+                    builder: (context, userProvider, child) {
+                      return Text(
+                        userProvider.isAdmin ? 'TraceIt Admin' : 'TraceIt User',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      );
+                    },
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    'user@traceit-tickets.com',
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(0.7),
-                      fontSize: 14,
-                    ),
+                  Consumer<UserProvider>(
+                    builder: (context, userProvider, child) {
+                      return Text(
+                        userProvider.isAdmin ? 'admin@traceit-tickets.com' : 'user@traceit-tickets.com',
+                        style: TextStyle(
+                          color: Colors.white.withOpacity(0.7),
+                          fontSize: 14,
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
@@ -60,6 +70,47 @@ class ProfileScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  _buildSectionHeader('ROLE & PERMISSIONS (RBAC)'),
+                  Card(
+                    elevation: 0.5,
+                    child: Consumer<UserProvider>(
+                      builder: (context, userProvider, child) {
+                        final isAdmin = userProvider.isAdmin;
+                        return Column(
+                          children: [
+                            SwitchListTile(
+                              title: const Text('Admin Mode Enabled', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                              subtitle: Text(isAdmin ? 'You have administrator access' : 'Tap to enable admin privileges', style: const TextStyle(fontSize: 12)),
+                              secondary: Icon(Icons.admin_panel_settings, color: isAdmin ? Theme.of(context).colorScheme.primary : Colors.grey),
+                              value: isAdmin,
+                              onChanged: (val) {
+                                userProvider.toggleRole();
+                              },
+                            ),
+                            if (isAdmin) ...[
+                              const Divider(height: 1),
+                              ListTile(
+                                leading: Icon(Icons.add_box, color: Theme.of(context).colorScheme.secondary),
+                                title: const Text('Admin Panel', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                                subtitle: const Text('Create and publish new ticketing events', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                                trailing: const Icon(Icons.chevron_right, color: Colors.grey, size: 20),
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => const AdminPanelScreen(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
                   _buildSectionHeader('MY ACTIVITY'),
                   Card(
                     elevation: 0.5,

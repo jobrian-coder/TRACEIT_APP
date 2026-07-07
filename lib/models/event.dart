@@ -35,7 +35,7 @@ class Event {
   Map<String, dynamic> toJson() {
     return {
       'title': title,
-      'dateTime': dateTime.toIso8601String(),
+      'dateTime': dateTime.toIso8601String().substring(0, 19),
       'location': location,
       'imageUrl': imageUrl,
       'price': price,

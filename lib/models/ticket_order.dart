@@ -31,7 +31,7 @@ class TicketOrder {
       'event': {
         'id': event.id,
         'title': event.title,
-        'dateTime': event.dateTime.toIso8601String(),
+        'dateTime': event.dateTime.toIso8601String().substring(0, 19),
         'location': event.location,
         'imageUrl': event.imageUrl,
         'price': event.price,
@@ -40,7 +40,7 @@ class TicketOrder {
       },
       'quantity': quantity,
       'totalPrice': totalPrice,
-      'purchaseDate': purchaseDate.toIso8601String(),
+      'purchaseDate': purchaseDate.toIso8601String().substring(0, 19),
     };
   }
 }

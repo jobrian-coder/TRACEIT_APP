@@ -182,8 +182,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Tickets (${cart.quantity} x \$${event.price.toStringAsFixed(2)})'),
-                        Text('\$${(event.price * cart.quantity).toStringAsFixed(2)}'),
+                        Text('Tickets (${cart.quantity} x KSh ${event.price.toStringAsFixed(2)})'),
+                        Text('KSh ${(event.price * cart.quantity).toStringAsFixed(2)}'),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -191,7 +191,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('Service Fees'),
-                        Text('\$0.00', style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold)),
+                        Text('KSh 0.00', style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold)),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -211,7 +211,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         Text(
-                          '\$${cart.totalPrice.toStringAsFixed(2)}',
+                          'KSh ${cart.totalPrice.toStringAsFixed(2)}',
                           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                 color: Theme.of(context).colorScheme.primary,
                                 fontWeight: FontWeight.w800,

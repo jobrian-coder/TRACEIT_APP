@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'providers/cart_provider.dart';
 import 'providers/favorites_provider.dart';
 import 'providers/orders_provider.dart';
@@ -27,6 +28,13 @@ class TraceItApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: true,
+          textTheme: GoogleFonts.outfitTextTheme(
+            ThemeData.light().textTheme.copyWith(
+              bodyLarge: GoogleFonts.inter(),
+              bodyMedium: GoogleFonts.inter(),
+              bodySmall: GoogleFonts.inter(),
+            ),
+          ),
           colorScheme: ColorScheme.fromSeed(
             seedColor: const Color(0xFF002C6C), // Deep navy blue (StubHub primary)
             primary: const Color(0xFF002C6C),

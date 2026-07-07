@@ -5,7 +5,14 @@ import '../widgets/event_card.dart';
 import '../data/sample_events.dart'; // mock data
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key});
+  final String? initialCategory;
+  final String? initialQuery;
+
+  const SearchScreen({
+    super.key,
+    this.initialCategory,
+    this.initialQuery,
+  });
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -35,7 +42,14 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   void initState() {
     super.initState();
-    _eventsFuture = _eventService.fetchEvents();
+    _selectedCategory = widget.initialCategory;
+    if (widget.initialQuery != null) {
+      _searchController.text = widget.initialQuery!;
+    }
+    _eventsFuture = _eventService.fetchEvents(
+      search: _searchController.text,
+      category: _selectedCategory,
+    );
     _searchController.addListener(_onSearchChanged);
   }
 

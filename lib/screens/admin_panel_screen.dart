@@ -221,9 +221,9 @@ class _AdminPanelScreenState extends State<AdminPanelScreen> {
                                 Expanded(
                                   child: TextFormField(
                                     decoration: const InputDecoration(
-                                      labelText: 'Ticket Price (\$)',
+                                      labelText: 'Ticket Price (KSh)',
                                       border: OutlineInputBorder(),
-                                      prefixIcon: Icon(Icons.attach_money),
+                                      prefixIcon: Icon(Icons.payments_outlined),
                                     ),
                                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                                     validator: (value) {

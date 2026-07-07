@@ -235,7 +235,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                                 ],
                               ),
                               Text(
-                                '\$${event.price.toStringAsFixed(2)} / ea',
+                                'KSh ${event.price.toStringAsFixed(2)} / ea',
                                 style: TextStyle(
                                   fontWeight: FontWeight.w800,
                                   color: Theme.of(context).colorScheme.primary,
@@ -333,7 +333,6 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
           ],
         ),
       ),
-      // Sticky bottom checkout button bar (StubHub style)
       bottomNavigationBar: SafeArea(
         child: Consumer<CartProvider>(
           builder: (context, cart, child) {
@@ -364,7 +363,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                         ),
                       ),
                       Text(
-                        '\$${cart.totalPrice.toStringAsFixed(2)}',
+                        'KSh ${cart.totalPrice.toStringAsFixed(2)}',
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.w800,
                               color: Theme.of(context).colorScheme.primary,
@@ -405,3 +404,10 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
     );
   }
 }
+
+
+
+
+
+
+

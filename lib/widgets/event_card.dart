@@ -160,7 +160,7 @@ class EventCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'From \$${event.price.toStringAsFixed(0)}',
+                          'From KSh ${event.price.toStringAsFixed(0)}',
                           style: Theme.of(context).textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: Theme.of(context).colorScheme.primary,
@@ -195,7 +195,15 @@ class EventCard extends StatelessWidget {
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      elevation: 0.5,
+      elevation: 3,
+      shadowColor: Theme.of(context).colorScheme.primary.withOpacity(0.25),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(
+          color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
+          width: 1.2,
+        ),
+      ),
       child: InkWell(
         onTap: () => _navigateToDetails(context),
         child: Padding(
@@ -298,7 +306,7 @@ class EventCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '\$${event.price.toStringAsFixed(0)}',
+                    'KSh ${event.price.toStringAsFixed(0)}',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w800,
                           color: Theme.of(context).colorScheme.primary,
